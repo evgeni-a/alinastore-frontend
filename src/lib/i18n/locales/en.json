@@ -50,6 +50,12 @@
 		"requestSent": "Access request sent. Please wait for approval.",
 		"requestError": "Failed to send access request"
 	},
+	"accessDenied": {
+		"title": "Access Denied",
+		"message": "You do not have access to this store. The store operates on an invitation-only basis.",
+		"contactAdmin": "Please contact the administrator to request access.",
+		"backToLogin": "Back to login page"
+	},
 	"profile": {
 		"title": "Profile",
 		"name": "Name",
