@@ -2,7 +2,7 @@
 	import { Button } from 'flowbite-svelte';
 	import { _, isLoading } from 'svelte-i18n';
 
-	const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
+	const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8091';
 	const oauth2Url = `${apiBaseUrl}/oauth2/authorization/google`;
 </script>
 
