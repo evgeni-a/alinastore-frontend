@@ -122,19 +122,18 @@
 								</div>
 								<div class="flex gap-2 items-center">
 									<div class="flex-1">
+										<label class="text-sm text-gray-600 block mb-1">{$_('catalog.quantity')}:</label>
 										<Input
 											type="number"
 											min="1"
 											value={quantities[sku.id]}
-											oninput={(e) =>
-												updateQuantity(sku.id, parseInt(e.currentTarget.value) || 1)}
+											oninput={(e: Event) =>
+												updateQuantity(sku.id, parseInt((e.target as HTMLInputElement).value) || 1)}
 											class="w-full"
 											size="sm"
-										>
-											<span slot="left">{$_('catalog.quantity')}:</span>
-										</Input>
+										/>
 									</div>
-									<Button size="sm" onclick={() => addToCart(sku.id)}>
+									<Button size="sm" class="self-end" onclick={() => addToCart(sku.id)}>
 										{$_('catalog.addToCart')}
 									</Button>
 								</div>

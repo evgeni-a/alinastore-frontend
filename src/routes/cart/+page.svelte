@@ -152,8 +152,8 @@
 									type="number"
 									min="1"
 									value={item.quantity}
-									oninput={(e) =>
-										updateQuantity(item.skuId, parseInt(e.currentTarget.value) || 1)}
+									oninput={(e: Event) =>
+										updateQuantity(item.skuId, parseInt((e.target as HTMLInputElement).value) || 1)}
 									class="w-24"
 									size="sm"
 								/>
