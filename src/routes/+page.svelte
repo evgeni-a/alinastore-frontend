@@ -18,6 +18,7 @@
 				{$_('common.welcome')}, {currentUser?.name || 'User'}!
 			</h1>
 			<p class="text-gray-600">You are successfully logged in.</p>
+			<h3><a href="catalog">catalog</a></h3>
 			{#if currentUser}
 				<div class="mt-4 space-y-2">
 					<p class="text-sm text-gray-500"><strong>Email:</strong> {currentUser.email}</p>

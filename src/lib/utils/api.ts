@@ -1,7 +1,7 @@
 import { get } from 'svelte/store';
 import { token } from '$lib/stores/auth';
 
-const API_BASE = '/api';
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 export interface ApiError {
 	message: string;
@@ -13,6 +13,9 @@ export async function authenticatedFetch<T>(
 	options: RequestInit = {}
 ): Promise<T> {
 	const currentToken = get(token);
+
+	console.log('[API] Request:', `${API_BASE}${endpoint}`);
+	console.log('[API] Token present:', !!currentToken);
 
 	if (!currentToken) {
 		throw new Error('No authentication token available');
@@ -27,9 +30,14 @@ export async function authenticatedFetch<T>(
 		headers
 	});
 
+	console.log('[API] Response status:', response.status);
+	console.log('[API] Response content-type:', response.headers.get('content-type'));
+
 	if (!response.ok) {
+		const errorText = await response.text().catch(() => 'Unknown error');
+		console.log('[API] Error response:', errorText);
 		const error: ApiError = {
-			message: await response.text().catch(() => 'Unknown error'),
+			message: errorText,
 			status: response.status
 		};
 		throw error;
@@ -38,8 +46,11 @@ export async function authenticatedFetch<T>(
 	// Handle empty responses (e.g., 204 No Content)
 	const contentType = response.headers.get('content-type');
 	if (!contentType || !contentType.includes('application/json')) {
+		console.log('[API] Non-JSON response, returning empty object');
 		return {} as T;
 	}
 
-	return response.json();
+	const data = await response.json();
+	console.log('[API] Response data:', data);
+	return data;
 }
