@@ -127,7 +127,7 @@
 												<p class="font-medium text-gray-900">{sku.variant}</p>
 											{/if}
 											<p class="text-sm text-gray-600">
-												{$_('catalog.price')}: ${sku.price.toFixed(2)}
+												{$_('catalog.price')}: {sku.price.toFixed(2)} zł
 											</p>
 										</div>
 									</div>

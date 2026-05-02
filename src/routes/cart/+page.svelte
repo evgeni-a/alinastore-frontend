@@ -145,7 +145,7 @@
 								{item.skuName}
 							</TableBodyCell>
 							<TableBodyCell>
-								${item.price.toFixed(2)}
+								{item.price.toFixed(2)} zł
 							</TableBodyCell>
 							<TableBodyCell>
 								<Input
@@ -159,7 +159,7 @@
 								/>
 							</TableBodyCell>
 							<TableBodyCell>
-								${calculateSubtotal(item).toFixed(2)}
+								{calculateSubtotal(item).toFixed(2)} zł
 							</TableBodyCell>
 							<TableBodyCell>
 								<Button
@@ -179,7 +179,7 @@
 				<div class="flex justify-between items-center mb-6">
 					<span class="text-xl font-bold text-gray-900">{$_('cart.total')}:</span>
 					<span class="text-2xl font-bold text-gray-900">
-						${cart.totalAmount.toFixed(2)}
+						{cart.totalAmount.toFixed(2)} zł
 					</span>
 				</div>
 
