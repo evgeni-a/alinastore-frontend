@@ -68,7 +68,7 @@
 
 		{#if !requestSent}
 			<Button
-				color="blue"
+				color="primary"
 				size="lg"
 				onclick={requestAccess}
 				disabled={loading}

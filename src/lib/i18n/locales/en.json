@@ -13,6 +13,16 @@
 		"delete": "Delete",
 		"update": "Update"
 	},
+	"nav": {
+		"catalog": "Catalog",
+		"cart": "Cart",
+		"orders": "My Orders",
+		"profile": "Profile"
+	},
+	"footer": {
+		"privacy": "Privacy Policy",
+		"cookies": "Cookie Policy"
+	},
 	"auth": {
 		"loginRequired": "Please login to continue",
 		"loggingIn": "Logging in...",
@@ -22,26 +32,49 @@
 		"title": "Product Catalog",
 		"products": "Products",
 		"price": "Price",
+		"yourPrice": "Your price",
+		"recommendedPrice": "Recommended retail price",
 		"quantity": "Quantity",
 		"addToCart": "Add to Cart",
+		"addedToCart": "Added to your order list",
 		"noProducts": "No products available",
 		"loadError": "Failed to load products"
 	},
 	"cart": {
-		"title": "Shopping Cart",
-		"yourCart": "Your Cart",
+		"title": "Order Request",
+		"yourCart": "Your order list",
 		"item": "Item",
 		"unitPrice": "Unit Price",
 		"quantity": "Quantity",
 		"subtotal": "Subtotal",
 		"total": "Total",
-		"emptyCart": "Your cart is empty",
-		"submitOrder": "Submit Order",
-		"orderSubmitted": "Order submitted successfully!",
-		"orderError": "Failed to submit order",
-		"updateError": "Failed to update cart",
+		"emptyCart": "Your order list is empty",
+		"backToCatalog": "Back to catalog",
+		"submitOrder": "Send request",
+		"orderSubmitted": "Your request has been sent!",
+		"orderNumber": "Order number",
+		"orderError": "Failed to submit the request",
+		"updateError": "Failed to update the order list",
 		"deleteError": "Failed to remove item",
-		"loadError": "Failed to load cart"
+		"loadError": "Failed to load the order list"
+	},
+	"orders": {
+		"title": "My Orders",
+		"empty": "You have no orders yet",
+		"order": "Order",
+		"date": "Date",
+		"status": "Status",
+		"total": "Total",
+		"items": "Items",
+		"loadError": "Failed to load orders",
+		"statuses": {
+			"DRAFT": "Draft",
+			"NEW": "New",
+			"SUBMITTED": "Submitted",
+			"PROCESSING": "Processing",
+			"COMPLETED": "Completed",
+			"CANCELLED": "Cancelled"
+		}
 	},
 	"noAccess": {
 		"title": "Access Required",
@@ -60,14 +93,50 @@
 		"title": "Profile",
 		"name": "Name",
 		"phone": "Phone",
+		"phoneHint": "Polish phone number, 9 digits (e.g. 501234567)",
 		"email": "Email",
-		"updateProfile": "Update Profile",
+		"emailNote": "Email cannot be changed",
+		"updateProfile": "Save Profile",
 		"updateSuccess": "Profile updated successfully",
 		"updateError": "Failed to update profile",
 		"phoneRequired": "Phone number is required",
-		"nameRequired": "Name is required"
+		"phoneInvalid": "Phone number must contain 9 digits",
+		"nameRequired": "Name is required",
+		"privacyNotice": "By saving your profile you agree to our Privacy Policy."
+	},
+	"cookieConsent": {
+		"message": "This website uses cookies and browser storage strictly for technical purposes: keeping you signed in, remembering your language and storing your consent. We do not use advertising or analytics cookies. You can change cookie settings in your browser at any time.",
+		"accept": "Accept",
+		"learnMore": "Learn more"
+	},
+	"privacy": {
+		"title": "Privacy Policy",
+		"intro": "This store is a private, invitation-only service. We collect only the minimum personal data required to process your order requests.",
+		"dataTitle": "What data we collect",
+		"dataText": "Your name, email address and phone number, provided by you or by your Google account during sign-in, as well as the history of your order requests.",
+		"useTitle": "How we use it",
+		"useText": "Your data is used solely to manage your access to the store, display your individual assortment and prices, and process your order requests. We do not share your data with third parties.",
+		"deleteTitle": "Account deletion",
+		"deleteText": "To delete your account and all associated data, please contact the store administrator."
+	},
+	"cookiePolicy": {
+		"title": "Cookie Policy",
+		"intro": "This website uses cookies and similar browser storage (localStorage) strictly for technical purposes, in accordance with Article 173 of the Polish Electronic Communications Law (Prawo komunikacji elektronicznej) and the GDPR (RODO).",
+		"tableName": "Name",
+		"tablePurpose": "Purpose",
+		"tableDuration": "Storage period",
+		"item1Name": "auth_token",
+		"item1Purpose": "Keeps you signed in (authentication token)",
+		"item1Duration": "24 hours",
+		"item2Name": "locale",
+		"item2Purpose": "Remembers your language preference",
+		"item2Duration": "Until deleted by you",
+		"item3Name": "cookiesAccepted",
+		"item3Purpose": "Remembers that you have seen this notice",
+		"item3Duration": "Until deleted by you",
+		"googleNote": "When signing in with Google, Google LLC may set its own cookies on its domains in accordance with Google's privacy policy.",
+		"browserTitle": "Managing cookies",
+		"browserText": "You can manage or delete cookies and browser storage at any time in your browser settings (e.g. Chrome, Firefox, Safari: Settings → Privacy). Blocking technical cookies may prevent you from signing in.",
+		"outro": "We do not use advertising, analytics or third-party tracking cookies."
 	}
 }
-
-
-

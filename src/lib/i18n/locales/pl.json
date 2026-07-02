@@ -1,0 +1,142 @@
+{
+	"common": {
+		"login": "Zaloguj się",
+		"logout": "Wyloguj się",
+		"loginWithGoogle": "Zaloguj się przez Google",
+		"welcome": "Witamy",
+		"language": "Język",
+		"loading": "Ładowanie...",
+		"error": "Błąd",
+		"success": "Sukces",
+		"cancel": "Anuluj",
+		"save": "Zapisz",
+		"delete": "Usuń",
+		"update": "Aktualizuj"
+	},
+	"nav": {
+		"catalog": "Katalog",
+		"cart": "Koszyk",
+		"orders": "Moje zamówienia",
+		"profile": "Profil"
+	},
+	"footer": {
+		"privacy": "Polityka prywatności",
+		"cookies": "Polityka cookies"
+	},
+	"auth": {
+		"loginRequired": "Zaloguj się, aby kontynuować",
+		"loggingIn": "Logowanie...",
+		"loginError": "Logowanie nie powiodło się. Spróbuj ponownie."
+	},
+	"catalog": {
+		"title": "Katalog produktów",
+		"products": "Produkty",
+		"price": "Cena",
+		"yourPrice": "Twoja cena",
+		"recommendedPrice": "Sugerowana cena detaliczna",
+		"quantity": "Ilość",
+		"addToCart": "Dodaj do koszyka",
+		"addedToCart": "Dodano do listy zamówienia",
+		"noProducts": "Brak dostępnych produktów",
+		"loadError": "Nie udało się załadować produktów"
+	},
+	"cart": {
+		"title": "Zapytanie o zamówienie",
+		"yourCart": "Twoja lista zamówienia",
+		"item": "Produkt",
+		"unitPrice": "Cena jednostkowa",
+		"quantity": "Ilość",
+		"subtotal": "Suma częściowa",
+		"total": "Razem",
+		"emptyCart": "Twoja lista zamówienia jest pusta",
+		"backToCatalog": "Powrót do katalogu",
+		"submitOrder": "Wyślij zapytanie",
+		"orderSubmitted": "Twoje zapytanie zostało wysłane!",
+		"orderNumber": "Numer zamówienia",
+		"orderError": "Nie udało się wysłać zapytania",
+		"updateError": "Nie udało się zaktualizować listy zamówienia",
+		"deleteError": "Nie udało się usunąć produktu",
+		"loadError": "Nie udało się załadować listy zamówienia"
+	},
+	"orders": {
+		"title": "Moje zamówienia",
+		"empty": "Nie masz jeszcze żadnych zamówień",
+		"order": "Zamówienie",
+		"date": "Data",
+		"status": "Status",
+		"total": "Razem",
+		"items": "Pozycje",
+		"loadError": "Nie udało się załadować zamówień",
+		"statuses": {
+			"DRAFT": "Szkic",
+			"NEW": "Nowe",
+			"SUBMITTED": "Wysłane",
+			"PROCESSING": "W realizacji",
+			"COMPLETED": "Zrealizowane",
+			"CANCELLED": "Anulowane"
+		}
+	},
+	"noAccess": {
+		"title": "Wymagany dostęp",
+		"message": "Twoje konto oczekuje na zatwierdzenie. Poproś o dostęp, aby kontynuować.",
+		"requestAccess": "Poproś o dostęp",
+		"requestSent": "Prośba o dostęp została wysłana. Poczekaj na zatwierdzenie.",
+		"requestError": "Nie udało się wysłać prośby o dostęp"
+	},
+	"accessDenied": {
+		"title": "Dostęp zabroniony",
+		"message": "Nie masz dostępu do tego sklepu. Sklep działa wyłącznie na podstawie zaproszeń.",
+		"contactAdmin": "Skontaktuj się z administratorem, aby uzyskać dostęp.",
+		"backToLogin": "Powrót do strony logowania"
+	},
+	"profile": {
+		"title": "Profil",
+		"name": "Imię i nazwisko",
+		"phone": "Telefon",
+		"phoneHint": "Polski numer telefonu, 9 cyfr (np. 501234567)",
+		"email": "Email",
+		"emailNote": "Adresu email nie można zmienić",
+		"updateProfile": "Zapisz profil",
+		"updateSuccess": "Profil został zaktualizowany",
+		"updateError": "Nie udało się zaktualizować profilu",
+		"phoneRequired": "Numer telefonu jest wymagany",
+		"phoneInvalid": "Numer telefonu musi zawierać 9 cyfr",
+		"nameRequired": "Imię jest wymagane",
+		"privacyNotice": "Zapisując profil, akceptujesz naszą Politykę prywatności."
+	},
+	"cookieConsent": {
+		"message": "Ta strona używa plików cookies i pamięci przeglądarki wyłącznie w celach technicznych: utrzymania zalogowania, zapamiętania języka i zapisania Twojej zgody. Nie używamy cookies reklamowych ani analitycznych. Ustawienia cookies możesz w każdej chwili zmienić w swojej przeglądarce.",
+		"accept": "Akceptuję",
+		"learnMore": "Dowiedz się więcej"
+	},
+	"privacy": {
+		"title": "Polityka prywatności",
+		"intro": "Ten sklep jest prywatnym serwisem dostępnym wyłącznie na zaproszenie. Zbieramy jedynie minimum danych osobowych niezbędnych do obsługi Twoich zapytań o zamówienie.",
+		"dataTitle": "Jakie dane zbieramy",
+		"dataText": "Twoje imię i nazwisko, adres email i numer telefonu, podane przez Ciebie lub pochodzące z Twojego konta Google podczas logowania, a także historię Twoich zapytań o zamówienie.",
+		"useTitle": "Jak je wykorzystujemy",
+		"useText": "Dane są wykorzystywane wyłącznie do zarządzania Twoim dostępem do sklepu, wyświetlania Twojego indywidualnego asortymentu i cen oraz obsługi zapytań o zamówienie. Nie udostępniamy Twoich danych osobom trzecim.",
+		"deleteTitle": "Usunięcie konta",
+		"deleteText": "Aby usunąć konto i wszystkie powiązane dane, skontaktuj się z administratorem sklepu."
+	},
+	"cookiePolicy": {
+		"title": "Polityka cookies",
+		"intro": "Ta strona używa plików cookies i podobnej pamięci przeglądarki (localStorage) wyłącznie w celach technicznych, zgodnie z art. 173 ustawy Prawo komunikacji elektronicznej oraz RODO.",
+		"tableName": "Nazwa",
+		"tablePurpose": "Cel",
+		"tableDuration": "Okres przechowywania",
+		"item1Name": "auth_token",
+		"item1Purpose": "Utrzymanie zalogowania (token uwierzytelniający)",
+		"item1Duration": "24 godziny",
+		"item2Name": "locale",
+		"item2Purpose": "Zapamiętanie wybranego języka",
+		"item2Duration": "Do usunięcia przez Ciebie",
+		"item3Name": "cookiesAccepted",
+		"item3Purpose": "Zapamiętanie, że zapoznałeś się z tym komunikatem",
+		"item3Duration": "Do usunięcia przez Ciebie",
+		"googleNote": "Podczas logowania przez Google firma Google LLC może zapisywać własne pliki cookies w swoich domenach zgodnie z polityką prywatności Google.",
+		"browserTitle": "Zarządzanie plikami cookies",
+		"browserText": "Możesz w każdej chwili zarządzać plikami cookies i pamięcią przeglądarki lub je usuwać w ustawieniach swojej przeglądarki (np. Chrome, Firefox, Safari: Ustawienia → Prywatność). Zablokowanie technicznych plików cookies może uniemożliwić zalogowanie.",
+		"outro": "Nie używamy cookies reklamowych, analitycznych ani śledzących podmiotów trzecich."
+	}
+}

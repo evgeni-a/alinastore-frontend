@@ -15,7 +15,7 @@
 			</div>
 
 			<a href={oauth2Url} class="block">
-				<Button color="blue" size="xl" class="w-full">
+				<Button color="primary" size="xl" class="w-full">
 					<svg
 						class="w-5 h-5 mr-2"
 						aria-hidden="true"

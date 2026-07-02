@@ -1,5 +1,6 @@
 import { get } from 'svelte/store';
-import { token } from '$lib/stores/auth';
+import { goto } from '$app/navigation';
+import { token, logout } from '$lib/stores/auth';
 
 const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
@@ -14,11 +15,8 @@ export async function authenticatedFetch<T>(
 ): Promise<T> {
 	const currentToken = get(token);
 
-	console.log('[API] Request:', `${API_BASE}${endpoint}`);
-	console.log('[API] Token present:', !!currentToken);
-
 	if (!currentToken) {
-		throw new Error('No authentication token available');
+		throw { message: 'No authentication token available', status: 401 } satisfies ApiError;
 	}
 
 	const headers = new Headers(options.headers);
@@ -30,27 +28,23 @@ export async function authenticatedFetch<T>(
 		headers
 	});
 
-	console.log('[API] Response status:', response.status);
-	console.log('[API] Response content-type:', response.headers.get('content-type'));
+	if (response.status === 401) {
+		// Token expired or revoked: drop the session and go back to login
+		logout();
+		await goto('/login');
+		throw { message: 'Session expired', status: 401 } satisfies ApiError;
+	}
 
 	if (!response.ok) {
 		const errorText = await response.text().catch(() => 'Unknown error');
-		console.log('[API] Error response:', errorText);
-		const error: ApiError = {
-			message: errorText,
-			status: response.status
-		};
-		throw error;
+		throw { message: errorText, status: response.status } satisfies ApiError;
 	}
 
 	// Handle empty responses (e.g., 204 No Content)
 	const contentType = response.headers.get('content-type');
 	if (!contentType || !contentType.includes('application/json')) {
-		console.log('[API] Non-JSON response, returning empty object');
 		return {} as T;
 	}
 
-	const data = await response.json();
-	console.log('[API] Response data:', data);
-	return data;
+	return response.json();
 }

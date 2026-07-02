@@ -1,37 +1,44 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
-	import { Card, Button, Input, Alert, Table, TableHead, TableHeadCell, TableBody, TableBodyRow, TableBodyCell } from 'flowbite-svelte';
+	import {
+		Card,
+		Button,
+		Input,
+		Alert,
+		Table,
+		TableHead,
+		TableHeadCell,
+		TableBody,
+		TableBodyRow,
+		TableBodyCell
+	} from 'flowbite-svelte';
 	import { authenticatedFetch, type ApiError } from '$lib/utils/api';
+	import { setCartFromOrder } from '$lib/stores/cart';
+	import { formatPrice } from '$lib/utils/format';
+	import type { Order, OrderConfirmation } from '$lib/types';
 
-	interface CartItem {
-		skuId: number;
-		skuName: string;
-		price: number;
-		quantity: number;
-	}
-
-	interface Cart {
-		items: CartItem[];
-		totalAmount: number;
-	}
-
-	let cart = $state<Cart | null>(null);
+	let cart = $state<Order | null>(null);
 	let loading = $state(true);
 	let error = $state<string | null>(null);
-	let successMessage = $state<string | null>(null);
 	let submitting = $state(false);
+	let confirmedOrderId = $state<string | null>(null);
 
 	onMount(async () => {
 		await loadCart();
 	});
+
+	function applyCart(order: Order) {
+		cart = order;
+		setCartFromOrder(order);
+	}
 
 	async function loadCart() {
 		loading = true;
 		error = null;
 
 		try {
-			cart = await authenticatedFetch<Cart>('/client/cart');
+			applyCart(await authenticatedFetch<Order>('/client/cart'));
 		} catch (err) {
 			const apiError = err as ApiError;
 			error = apiError.message || $_('cart.loadError');
@@ -40,33 +47,33 @@
 		}
 	}
 
-	async function updateQuantity(skuId: number, newQuantity: number) {
+	async function updateQuantity(skuId: string, newQuantity: number) {
 		if (newQuantity < 1) return;
 
 		error = null;
-		successMessage = null;
 
 		try {
-			await authenticatedFetch('/client/cart', {
-				method: 'PATCH',
-				body: JSON.stringify({ skuId, quantity: newQuantity })
-			});
-			await loadCart();
+			applyCart(
+				await authenticatedFetch<Order>('/client/cart', {
+					method: 'PATCH',
+					body: JSON.stringify({ skuId, quantity: newQuantity })
+				})
+			);
 		} catch (err) {
 			const apiError = err as ApiError;
 			error = apiError.message || $_('cart.updateError');
 		}
 	}
 
-	async function removeItem(skuId: number) {
+	async function removeItem(skuId: string) {
 		error = null;
-		successMessage = null;
 
 		try {
-			await authenticatedFetch(`/client/cart/${skuId}`, {
-				method: 'DELETE'
-			});
-			await loadCart();
+			applyCart(
+				await authenticatedFetch<Order>(`/client/cart/${skuId}`, {
+					method: 'DELETE'
+				})
+			);
 		} catch (err) {
 			const apiError = err as ApiError;
 			error = apiError.message || $_('cart.deleteError');
@@ -78,13 +85,12 @@
 
 		submitting = true;
 		error = null;
-		successMessage = null;
 
 		try {
-			await authenticatedFetch('/client/order/submit', {
+			const confirmation = await authenticatedFetch<OrderConfirmation>('/client/order/submit', {
 				method: 'POST'
 			});
-			successMessage = $_('cart.orderSubmitted');
+			confirmedOrderId = confirmation.orderId;
 			await loadCart();
 		} catch (err) {
 			const apiError = err as ApiError;
@@ -92,10 +98,6 @@
 		} finally {
 			submitting = false;
 		}
-	}
-
-	function calculateSubtotal(item: CartItem): number {
-		return item.price * item.quantity;
 	}
 </script>
 
@@ -108,9 +110,10 @@
 		</Alert>
 	{/if}
 
-	{#if successMessage}
+	{#if confirmedOrderId}
 		<Alert color="green" class="mb-4">
-			{successMessage}
+			<span class="font-medium">{$_('cart.orderSubmitted')}</span>
+			{$_('cart.orderNumber')}: {confirmedOrderId}
 		</Alert>
 	{/if}
 
@@ -119,13 +122,14 @@
 			<p class="text-gray-600">{$_('common.loading')}</p>
 		</div>
 	{:else if !cart || cart.items.length === 0}
-		<Card>
+		<Card class="max-w-none">
 			<div class="text-center py-12">
-				<p class="text-gray-600 text-lg">{$_('cart.emptyCart')}</p>
+				<p class="text-gray-600 text-lg mb-6">{$_('cart.emptyCart')}</p>
+				<Button href="/catalog" color="light">{$_('cart.backToCatalog')}</Button>
 			</div>
 		</Card>
 	{:else}
-		<Card>
+		<Card class="max-w-none">
 			<h5 class="text-xl font-bold mb-4">{$_('cart.yourCart')}</h5>
 
 			<Table hoverable={true}>
@@ -142,31 +146,29 @@
 					{#each cart.items as item (item.skuId)}
 						<TableBodyRow>
 							<TableBodyCell class="font-medium">
-								{item.skuName}
+								{item.productName}{#if item.variant}
+									<span class="text-gray-500 font-normal"> · {item.variant}</span>
+								{/if}
 							</TableBodyCell>
 							<TableBodyCell>
-								{item.price.toFixed(2)} zł
+								{formatPrice(item.price)}
 							</TableBodyCell>
 							<TableBodyCell>
 								<Input
 									type="number"
 									min="1"
 									value={item.quantity}
-									oninput={(e: Event) =>
+									onchange={(e: Event) =>
 										updateQuantity(item.skuId, parseInt((e.target as HTMLInputElement).value) || 1)}
 									class="w-24"
 									size="sm"
 								/>
 							</TableBodyCell>
 							<TableBodyCell>
-								{calculateSubtotal(item).toFixed(2)} zł
+								{formatPrice(item.total)}
 							</TableBodyCell>
 							<TableBodyCell>
-								<Button
-									color="red"
-									size="xs"
-									onclick={() => removeItem(item.skuId)}
-								>
+								<Button color="red" size="xs" onclick={() => removeItem(item.skuId)}>
 									{$_('common.delete')}
 								</Button>
 							</TableBodyCell>
@@ -179,17 +181,13 @@
 				<div class="flex justify-between items-center mb-6">
 					<span class="text-xl font-bold text-gray-900">{$_('cart.total')}:</span>
 					<span class="text-2xl font-bold text-gray-900">
-						{cart.totalAmount.toFixed(2)} zł
+						{formatPrice(cart.total)}
 					</span>
 				</div>
 
-				<div class="flex justify-end">
-					<Button
-						color="blue"
-						size="lg"
-						onclick={submitOrder}
-						disabled={submitting}
-					>
+				<div class="flex justify-between items-center">
+					<Button href="/catalog" color="light">{$_('cart.backToCatalog')}</Button>
+					<Button color="primary" size="lg" onclick={submitOrder} disabled={submitting}>
 						{submitting ? $_('common.loading') : $_('cart.submitOrder')}
 					</Button>
 				</div>

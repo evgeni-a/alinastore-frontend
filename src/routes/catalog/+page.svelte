@@ -3,27 +3,16 @@
 	import { _, isLoading as i18nLoading } from 'svelte-i18n';
 	import { Card, Button, Input, Alert } from 'flowbite-svelte';
 	import { authenticatedFetch, type ApiError } from '$lib/utils/api';
-
-	interface SKU {
-		skuId: string;
-		variant: string | null;
-		price: number;
-		recommendedPrice?: number;
-		allowedNotPro?: boolean;
-		images?: Array<{ url: string; sortOrder: number }>;
-	}
-
-	interface Product {
-		id: string;
-		name: string;
-		skus: SKU[];
-	}
+	import { setCartFromOrder } from '$lib/stores/cart';
+	import { formatPrice } from '$lib/utils/format';
+	import { primaryImage, type Product, type Order } from '$lib/types';
 
 	let products = $state<Product[]>([]);
 	let loading = $state(true);
 	let error = $state<string | null>(null);
 	let successMessage = $state<string | null>(null);
 	let quantities = $state<Record<string, number>>({});
+	let successTimeout: ReturnType<typeof setTimeout> | undefined;
 
 	onMount(async () => {
 		await loadProducts();
@@ -34,22 +23,14 @@
 		error = null;
 
 		try {
-			console.log('[Catalog] Loading products...');
 			const response = await authenticatedFetch<Product[]>('/client/products');
-			console.log('[Catalog] Response received:', response);
-			console.log('[Catalog] Is array:', Array.isArray(response));
 			products = Array.isArray(response) ? response : [];
-			console.log('[Catalog] Products count:', products.length);
-			// Initialize quantities for all SKUs
 			products.forEach((product) => {
-				if (Array.isArray(product.skus)) {
-					product.skus.forEach((sku) => {
-						quantities[sku.skuId] = 1;
-					});
-				}
+				(product.skus ?? []).forEach((sku) => {
+					quantities[sku.skuId] = 1;
+				});
 			});
 		} catch (err) {
-			console.log('[Catalog] Error:', err);
 			const apiError = err as ApiError;
 			error = apiError.message || $_('catalog.loadError');
 		} finally {
@@ -59,17 +40,18 @@
 
 	async function addToCart(skuId: string) {
 		error = null;
-		successMessage = null;
 
 		const quantity = quantities[skuId] || 1;
 
 		try {
-			await authenticatedFetch('/client/cart', {
+			const order = await authenticatedFetch<Order>('/client/cart', {
 				method: 'POST',
 				body: JSON.stringify({ skuId, quantity })
 			});
-			successMessage = $_('catalog.addToCart') + ' ✓';
-			setTimeout(() => {
+			setCartFromOrder(order);
+			successMessage = $_('catalog.addedToCart');
+			clearTimeout(successTimeout);
+			successTimeout = setTimeout(() => {
 				successMessage = null;
 			}, 3000);
 		} catch (err) {
@@ -98,9 +80,11 @@
 		{/if}
 
 		{#if successMessage}
-			<Alert color="green" class="mb-4">
-				{successMessage}
-			</Alert>
+			<div class="fixed top-4 right-4 z-50">
+				<Alert color="green" class="shadow-lg">
+					{successMessage}
+				</Alert>
+			</div>
 		{/if}
 
 		{#if loading}
@@ -114,7 +98,16 @@
 		{:else}
 			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 				{#each products as product (product.id)}
-					<Card>
+					{@const imageUrl = product.skus?.length ? primaryImage(product.skus[0]) : null}
+					<Card class="overflow-hidden">
+						{#if imageUrl}
+							<img
+								src={imageUrl}
+								alt={product.name}
+								loading="lazy"
+								class="w-full h-48 object-contain bg-white rounded-t-lg mb-2"
+							/>
+						{/if}
 						<h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900">
 							{product.name}
 						</h5>
@@ -126,20 +119,32 @@
 											{#if sku.variant}
 												<p class="font-medium text-gray-900">{sku.variant}</p>
 											{/if}
-											<p class="text-sm text-gray-600">
-												{$_('catalog.price')}: {sku.price.toFixed(2)} zł
+											<p class="text-sm text-gray-900">
+												{$_('catalog.yourPrice')}:
+												<span class="font-semibold">{formatPrice(sku.price)}</span>
 											</p>
+											{#if sku.recommendedPrice}
+												<p class="text-xs text-gray-500">
+													{$_('catalog.recommendedPrice')}: {formatPrice(sku.recommendedPrice)}
+												</p>
+											{/if}
 										</div>
 									</div>
 									<div class="flex gap-2 items-center">
 										<div class="flex-1">
-											<label class="text-sm text-gray-600 block mb-1">{$_('catalog.quantity')}:</label>
+											<label for="qty-{sku.skuId}" class="text-sm text-gray-600 block mb-1"
+												>{$_('catalog.quantity')}:</label
+											>
 											<Input
+												id="qty-{sku.skuId}"
 												type="number"
 												min="1"
 												value={quantities[sku.skuId]}
 												oninput={(e: Event) =>
-													updateQuantity(sku.skuId, parseInt((e.target as HTMLInputElement).value) || 1)}
+													updateQuantity(
+														sku.skuId,
+														parseInt((e.target as HTMLInputElement).value) || 1
+													)}
 												class="w-full"
 												size="sm"
 											/>
