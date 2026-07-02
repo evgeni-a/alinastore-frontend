@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
-	import { init, logout, user, isAuthenticated } from '$lib/stores/auth';
+	import { init, logout, user, token, isAuthenticated } from '$lib/stores/auth';
 	import { cartCount, refreshCartCount } from '$lib/stores/cart';
 	import LanguageSwitcher from '$lib/components/LanguageSwitcher.svelte';
 	import CookieConsent from '$lib/components/CookieConsent.svelte';
@@ -15,7 +15,10 @@
 	const PUBLIC_PATHS = ['/login', '/privacy', '/cookies'];
 
 	let currentUser = $derived($user);
-	let isAuth = $derived(isAuthenticated());
+	// Derive from the reactive token store, not isAuthenticated(): a plain
+	// localStorage read has no reactive dependencies, so the header would not
+	// appear right after the SPA login redirect (only after a full refresh)
+	let isAuth = $derived($token !== null);
 	let currentPath = $derived($page.url.pathname);
 
 	let isPublicPath = $derived(
@@ -33,10 +36,13 @@
 
 		if (!isAuthenticated() && !isPublicPath) {
 			goto('/login');
-			return;
 		}
+	});
 
-		if (isAuthenticated()) {
+	// Runs on session restore (init) and right after OAuth login on this
+	// layout instance — keeps the cart badge in sync without a page refresh
+	$effect(() => {
+		if (isAuth) {
 			refreshCartCount();
 		}
 	});
