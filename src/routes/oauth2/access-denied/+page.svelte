@@ -4,9 +4,9 @@
 	import { Card, Button, Input, Textarea, Checkbox, Label, Alert } from 'flowbite-svelte';
 	import { publicFetch, type ApiError } from '$lib/utils/api';
 
-	// Email is appended by the backend redirect; fall back to manual entry if absent
-	const emailFromRedirect = $page.url.searchParams.get('email');
-	let email = $state(emailFromRedirect ?? '');
+	// Email is known from the Google account and appended by the backend redirect.
+	// Without it the request form is not shown at all.
+	const email = $page.url.searchParams.get('email')?.trim() ?? '';
 	let phone = $state('');
 	let message = $state('');
 	let gdprConsent = $state(false);
@@ -17,12 +17,7 @@
 	let error = $state<string | null>(null);
 
 	let canSubmit = $derived(
-		!sending &&
-			email.trim() !== '' &&
-			phone.trim() !== '' &&
-			gdprConsent &&
-			policyConsent &&
-			cookieConsent
+		!sending && phone.trim() !== '' && gdprConsent && policyConsent && cookieConsent
 	);
 
 	async function submit(e: SubmitEvent) {
@@ -34,7 +29,7 @@
 			await publicFetch('/public/access-request', {
 				method: 'POST',
 				body: JSON.stringify({
-					email: email.trim(),
+					email,
 					phone: phone.trim(),
 					message: message.trim(),
 					gdprConsent,
@@ -98,6 +93,7 @@
 		</div>
 	</Card>
 
+	{#if email}
 	<Card class="max-w-none">
 		<h2 class="text-xl font-semibold text-gray-900 mb-4">
 			{$_('accessDenied.requestTitle')}
@@ -110,14 +106,10 @@
 		{:else}
 			<form class="space-y-4 text-left" onsubmit={submit}>
 				<div>
-					<Label for="access-email" class="mb-1">{$_('accessDenied.emailLabel')}</Label>
-					<Input
-						id="access-email"
-						type="email"
-						bind:value={email}
-						readonly={emailFromRedirect !== null}
-						required
-					/>
+					<Label class="mb-1">{$_('accessDenied.emailLabel')}</Label>
+					<p class="px-3 py-2 rounded-lg border border-gray-200 bg-gray-50 text-gray-700 text-sm">
+						{email}
+					</p>
 				</div>
 
 				<div>
@@ -169,5 +161,6 @@
 			</form>
 		{/if}
 	</Card>
+	{/if}
 </div>
 {/if}
