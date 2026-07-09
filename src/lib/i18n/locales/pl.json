@@ -11,7 +11,9 @@
 		"cancel": "Anuluj",
 		"save": "Zapisz",
 		"delete": "Usuń",
-		"update": "Aktualizuj"
+		"update": "Aktualizuj",
+		"increaseQuantity": "Zwiększ ilość",
+		"decreaseQuantity": "Zmniejsz ilość"
 	},
 	"nav": {
 		"catalog": "Katalog",
@@ -33,7 +35,6 @@
 		"products": "Produkty",
 		"price": "Cena",
 		"yourPrice": "Twoja cena",
-		"recommendedPrice": "Sugerowana cena detaliczna",
 		"quantity": "Ilość",
 		"addToCart": "Dodaj do koszyka",
 		"addedToCart": "Dodano do listy zamówienia",
@@ -76,18 +77,24 @@
 			"CANCELLED": "Anulowane"
 		}
 	},
-	"noAccess": {
-		"title": "Wymagany dostęp",
-		"message": "Twoje konto oczekuje na zatwierdzenie. Poproś o dostęp, aby kontynuować.",
-		"requestAccess": "Poproś o dostęp",
-		"requestSent": "Prośba o dostęp została wysłana. Poczekaj na zatwierdzenie.",
-		"requestError": "Nie udało się wysłać prośby o dostęp"
-	},
 	"accessDenied": {
 		"title": "Dostęp zabroniony",
 		"message": "Nie masz dostępu do tego sklepu. Sklep działa wyłącznie na podstawie zaproszeń.",
 		"contactAdmin": "Skontaktuj się z administratorem, aby uzyskać dostęp.",
-		"backToLogin": "Powrót do strony logowania"
+		"backToLogin": "Powrót do strony logowania",
+		"requestTitle": "Poproś o dostęp",
+		"emailLabel": "Email",
+		"phoneLabel": "Numer telefonu",
+		"messageLabel": "Wiadomość do administratora",
+		"consentGdpr": "Wyrażam zgodę na przechowywanie i przetwarzanie moich danych osobowych zgodnie z RODO —",
+		"consentPolicy": "Akceptuję regulamin sklepu —",
+		"consentCookies": "Akceptuję używanie plików cookies —",
+		"consentLinkPrivacy": "Polityka prywatności",
+		"consentLinkCookies": "Polityka cookies",
+		"submitRequest": "Wyślij prośbę",
+		"requestSent": "Twoja prośba o dostęp została wysłana. Administrator wkrótce ją rozpatrzy.",
+		"requestError": "Nie udało się wysłać prośby. Spróbuj ponownie.",
+		"rateLimited": "Prośba została już niedawno wysłana. Spróbuj ponownie później."
 	},
 	"profile": {
 		"title": "Profil",
@@ -129,8 +136,8 @@
 		"item1Purpose": "Utrzymanie zalogowania (token uwierzytelniający)",
 		"item1Duration": "24 godziny",
 		"item2Name": "locale",
-		"item2Purpose": "Zapamiętanie wybranego języka",
-		"item2Duration": "Do usunięcia przez Ciebie",
+		"item2Purpose": "Zapamiętanie wybranego języka (plik cookie)",
+		"item2Duration": "1 rok",
 		"item3Name": "cookiesAccepted",
 		"item3Purpose": "Zapamiętanie, że zapoznałeś się z tym komunikatem",
 		"item3Duration": "Do usunięcia przez Ciebie",

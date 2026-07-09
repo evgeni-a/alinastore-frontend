@@ -4,7 +4,6 @@
 	import {
 		Card,
 		Button,
-		Input,
 		Alert,
 		Table,
 		TableHead,
@@ -13,6 +12,7 @@
 		TableBodyRow,
 		TableBodyCell
 	} from 'flowbite-svelte';
+	import QuantityInput from '$lib/components/QuantityInput.svelte';
 	import { authenticatedFetch, type ApiError } from '$lib/utils/api';
 	import { setCartFromOrder } from '$lib/stores/cart';
 	import { formatPrice } from '$lib/utils/format';
@@ -154,14 +154,9 @@
 								{formatPrice(item.price)}
 							</TableBodyCell>
 							<TableBodyCell>
-								<Input
-									type="number"
-									min="1"
+								<QuantityInput
 									value={item.quantity}
-									onchange={(e: Event) =>
-										updateQuantity(item.skuId, parseInt((e.target as HTMLInputElement).value) || 1)}
-									class="w-24"
-									size="sm"
+									onchange={(v) => updateQuantity(item.skuId, v)}
 								/>
 							</TableBodyCell>
 							<TableBodyCell>

@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { _, isLoading as i18nLoading } from 'svelte-i18n';
-	import { Card, Button, Input, Alert } from 'flowbite-svelte';
+	import { Card, Button, Alert } from 'flowbite-svelte';
+	import QuantityInput from '$lib/components/QuantityInput.svelte';
 	import { authenticatedFetch, type ApiError } from '$lib/utils/api';
 	import { setCartFromOrder } from '$lib/stores/cart';
 	import { formatPrice } from '$lib/utils/format';
@@ -123,33 +124,15 @@
 												{$_('catalog.yourPrice')}:
 												<span class="font-semibold">{formatPrice(sku.price)}</span>
 											</p>
-											{#if sku.recommendedPrice}
-												<p class="text-xs text-gray-500">
-													{$_('catalog.recommendedPrice')}: {formatPrice(sku.recommendedPrice)}
-												</p>
-											{/if}
 										</div>
 									</div>
-									<div class="flex gap-2 items-center">
-										<div class="flex-1">
-											<label for="qty-{sku.skuId}" class="text-sm text-gray-600 block mb-1"
-												>{$_('catalog.quantity')}:</label
-											>
-											<Input
-												id="qty-{sku.skuId}"
-												type="number"
-												min="1"
-												value={quantities[sku.skuId]}
-												oninput={(e: Event) =>
-													updateQuantity(
-														sku.skuId,
-														parseInt((e.target as HTMLInputElement).value) || 1
-													)}
-												class="w-full"
-												size="sm"
-											/>
-										</div>
-										<Button size="sm" class="self-end" onclick={() => addToCart(sku.skuId)}>
+									<div class="flex gap-2 items-center justify-between">
+										<QuantityInput
+											id="qty-{sku.skuId}"
+											value={quantities[sku.skuId]}
+											onchange={(v) => updateQuantity(sku.skuId, v)}
+										/>
+										<Button size="sm" onclick={() => addToCart(sku.skuId)}>
 											{$_('catalog.addToCart')}
 										</Button>
 									</div>

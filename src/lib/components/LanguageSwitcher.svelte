@@ -1,14 +1,13 @@
 <script lang="ts">
 	import { locale } from 'svelte-i18n';
-	import { SUPPORTED_LOCALES } from '$lib/i18n';
+	import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from '$lib/i18n';
+	import { setLocaleCookie } from '$lib/utils/localeCookie';
 
-	let currentLocale = $derived($locale?.slice(0, 2) || 'en');
+	let currentLocale = $derived($locale?.slice(0, 2) || DEFAULT_LOCALE);
 
 	function switchLocale(newLocale: string) {
 		$locale = newLocale;
-		if (typeof window !== 'undefined') {
-			localStorage.setItem('locale', newLocale);
-		}
+		setLocaleCookie(newLocale);
 	}
 </script>
 

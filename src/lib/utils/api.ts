@@ -48,3 +48,27 @@ export async function authenticatedFetch<T>(
 
 	return response.json();
 }
+
+// For endpoints under /api/public that are reachable without a JWT
+// (e.g. the access request form on the access-denied page)
+export async function publicFetch<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+	const headers = new Headers(options.headers);
+	headers.set('Content-Type', 'application/json');
+
+	const response = await fetch(`${API_BASE}${endpoint}`, {
+		...options,
+		headers
+	});
+
+	if (!response.ok) {
+		const errorText = await response.text().catch(() => 'Unknown error');
+		throw { message: errorText, status: response.status } satisfies ApiError;
+	}
+
+	const contentType = response.headers.get('content-type');
+	if (!contentType || !contentType.includes('application/json')) {
+		return {} as T;
+	}
+
+	return response.json();
+}

@@ -11,7 +11,9 @@
 		"cancel": "Cancel",
 		"save": "Save",
 		"delete": "Delete",
-		"update": "Update"
+		"update": "Update",
+		"increaseQuantity": "Increase quantity",
+		"decreaseQuantity": "Decrease quantity"
 	},
 	"nav": {
 		"catalog": "Catalog",
@@ -33,7 +35,6 @@
 		"products": "Products",
 		"price": "Price",
 		"yourPrice": "Your price",
-		"recommendedPrice": "Recommended retail price",
 		"quantity": "Quantity",
 		"addToCart": "Add to Cart",
 		"addedToCart": "Added to your order list",
@@ -76,18 +77,24 @@
 			"CANCELLED": "Cancelled"
 		}
 	},
-	"noAccess": {
-		"title": "Access Required",
-		"message": "Your account is pending approval. Please request access to continue.",
-		"requestAccess": "Request Access",
-		"requestSent": "Access request sent. Please wait for approval.",
-		"requestError": "Failed to send access request"
-	},
 	"accessDenied": {
 		"title": "Access Denied",
 		"message": "You do not have access to this store. The store operates on an invitation-only basis.",
 		"contactAdmin": "Please contact the administrator to request access.",
-		"backToLogin": "Back to login page"
+		"backToLogin": "Back to login page",
+		"requestTitle": "Request access",
+		"emailLabel": "Email",
+		"phoneLabel": "Phone number",
+		"messageLabel": "Message to the administrator",
+		"consentGdpr": "I consent to the storage and processing of my personal data in accordance with the GDPR —",
+		"consentPolicy": "I accept the store policy —",
+		"consentCookies": "I accept the use of cookies —",
+		"consentLinkPrivacy": "Privacy Policy",
+		"consentLinkCookies": "Cookie Policy",
+		"submitRequest": "Send request",
+		"requestSent": "Your access request has been sent. The administrator will review it shortly.",
+		"requestError": "Failed to send the request. Please try again.",
+		"rateLimited": "A request has already been sent recently. Please try again later."
 	},
 	"profile": {
 		"title": "Profile",
@@ -129,8 +136,8 @@
 		"item1Purpose": "Keeps you signed in (authentication token)",
 		"item1Duration": "24 hours",
 		"item2Name": "locale",
-		"item2Purpose": "Remembers your language preference",
-		"item2Duration": "Until deleted by you",
+		"item2Purpose": "Remembers your language preference (cookie)",
+		"item2Duration": "1 year",
 		"item3Name": "cookiesAccepted",
 		"item3Purpose": "Remembers that you have seen this notice",
 		"item3Duration": "Until deleted by you",
