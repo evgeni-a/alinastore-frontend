@@ -36,7 +36,7 @@
 	// Coming from the catalog: go back in history so its filters and scroll position are restored
 	let cameFromCatalog = false;
 	afterNavigate(({ from }) => {
-		cameFromCatalog = from?.url.pathname === '/catalog';
+		cameFromCatalog = from?.url?.pathname === '/catalog';
 	});
 
 	function backToCatalog(event: MouseEvent) {
