@@ -161,8 +161,11 @@ test.describe('category → product → cart → back', () => {
 		await expect(page.getByTestId('cart-count')).toHaveText('1');
 		expect(api.cart[0].quantity).toBe(2);
 
+		await expect(page).toHaveTitle(`${name} · Alina Store`);
+
 		await page.getByRole('link', { name: 'Wróć do katalogu' }).click();
 		await expect(page).toHaveURL(/\/catalog\?type=cream&sort=price_asc/);
+		await expect(page).toHaveTitle('Alina Store');
 		await expect(page.getByRole('button', { name: 'Kremy', exact: true })).toHaveAttribute('aria-pressed', 'true');
 		await expect(page.getByLabel('Sortowanie')).toHaveValue('price_asc');
 		await expect(page.getByTestId('product-card')).toHaveCount(13);

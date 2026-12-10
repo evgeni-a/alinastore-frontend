@@ -13,6 +13,8 @@
 	import { localizeProduct, looksLikeInci, sortedSkus } from '$lib/utils/product';
 	import type { Product } from '$lib/types';
 
+	const STORE_TITLE = 'Alina Store';
+
 	let product = $state<Product | null>(null);
 	let loading = $state(true);
 	let notFound = $state(false);
@@ -117,12 +119,16 @@
 		}
 	}
 
+	// Tab title: the product name while this page is open, the store name again afterwards
+	$effect(() => {
+		if (text) document.title = `${text.name} · ${STORE_TITLE}`;
+		return () => {
+			document.title = STORE_TITLE;
+		};
+	});
+
 	const sectionTitle = 'text-lg font-semibold text-gray-900';
 </script>
-
-<svelte:head>
-	{#if text}<title>{text.name} · Alina Store</title>{/if}
-</svelte:head>
 
 {#if !$i18nLoading}
 	<div class="mx-auto max-w-5xl px-4 py-4 sm:px-6 sm:py-8 lg:px-8">

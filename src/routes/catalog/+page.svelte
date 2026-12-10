@@ -229,7 +229,7 @@
 			{#if types.length > 0}
 				<!-- Quick product type filters; scroll sideways on a phone -->
 				<div
-					class="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+					class="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden"
 					role="group"
 					aria-label={$_('catalog.productType')}
 				>
