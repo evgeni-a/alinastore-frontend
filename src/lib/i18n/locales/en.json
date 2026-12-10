@@ -13,13 +13,22 @@
 		"delete": "Delete",
 		"update": "Update",
 		"increaseQuantity": "Increase quantity",
-		"decreaseQuantity": "Decrease quantity"
+		"decreaseQuantity": "Decrease quantity",
+		"close": "Close",
+		"back": "Back",
+		"retry": "Try again",
+		"quantityShort": "{count} pcs"
 	},
 	"nav": {
 		"catalog": "Catalog",
 		"cart": "Cart",
 		"orders": "My Orders",
-		"profile": "Profile"
+		"profile": "Profile",
+		"menu": "Menu",
+		"mainNavigation": "Main navigation",
+		"account": "Account",
+		"cartWithCount": "Cart, items: {count}",
+		"language": "Language: {name}"
 	},
 	"footer": {
 		"privacy": "Privacy Policy",
@@ -39,7 +48,31 @@
 		"addToCart": "Add to Cart",
 		"addedToCart": "Added to your order list",
 		"noProducts": "No products available",
-		"loadError": "Failed to load products"
+		"loadError": "Failed to load products",
+		"search": "Search products",
+		"searchPlaceholder": "Name, brand or line",
+		"productType": "Product type",
+		"allTypes": "All",
+		"brand": "Brand",
+		"allBrands": "All brands",
+		"line": "Line",
+		"allLines": "All lines",
+		"sort": "Sort by",
+		"sortDefault": "Default",
+		"sortPriceAsc": "Price: low to high",
+		"sortPriceDesc": "Price: high to low",
+		"sortNameAsc": "Name: A–Z",
+		"resultsCount": "Products: {count}",
+		"noResults": "No products match the selected filters",
+		"clearFilters": "Clear filters",
+		"packSize": "Size",
+		"adding": "Adding…",
+		"addNamedToCart": "Add to cart: {name}",
+		"pricePer100": "Price per 100 ml",
+		"noImage": "No photo",
+		"addShort": "Add to cart",
+		"added": "Added",
+		"choosePackSize": "Choose size"
 	},
 	"cart": {
 		"title": "Order Request",
@@ -57,7 +90,9 @@
 		"orderError": "Failed to submit the request",
 		"updateError": "Failed to update the order list",
 		"deleteError": "Failed to remove item",
-		"loadError": "Failed to load the order list"
+		"loadError": "Failed to load the order list",
+		"remove": "Remove from list: {name}",
+		"inCatalog": "View in catalog"
 	},
 	"orders": {
 		"title": "My Orders",
@@ -75,7 +110,13 @@
 			"PROCESSING": "Processing",
 			"COMPLETED": "Completed",
 			"CANCELLED": "Cancelled"
-		}
+		},
+		"buyAgain": "Buy again",
+		"details": "Order details",
+		"orderNumber": "Order number",
+		"orderFrom": "Order of {date}",
+		"unitPrice": "Unit price",
+		"moreItems": "and {count} more"
 	},
 	"accessDenied": {
 		"title": "Access Denied",
@@ -145,5 +186,54 @@
 		"browserTitle": "Managing cookies",
 		"browserText": "You can manage or delete cookies and browser storage at any time in your browser settings (e.g. Chrome, Firefox, Safari: Settings → Privacy). Blocking technical cookies may prevent you from signing in.",
 		"outro": "We do not use advertising, analytics or third-party tracking cookies."
+	},
+	"productTypes": {
+		"cleansing": "Cleansing",
+		"toner": "Toners",
+		"cream": "Creams",
+		"serum": "Serums",
+		"mask": "Masks",
+		"peeling": "Peels & exfoliants",
+		"spf": "SPF",
+		"eye": "Eye area",
+		"body": "Body",
+		"hair": "Hair",
+		"set": "Sets",
+		"accessory": "Accessories"
+	},
+	"product": {
+		"backToCatalog": "Back to catalog",
+		"forWhom": "Who it is for",
+		"howToUse": "How to use",
+		"ingredientsInci": "INCI ingredients",
+		"keyIngredients": "Key ingredients",
+		"description": "Description",
+		"packagingName": "Name on the packaging",
+		"skuCode": "Product code",
+		"notFound": "This product is not available",
+		"notFoundHint": "It may have been withdrawn or is not available for your account.",
+		"gallery": "Product photos",
+		"showPhoto": "Show photo {n}",
+		"goToCart": "Go to cart",
+		"loadError": "Failed to load the product"
+	},
+	"reorder": {
+		"title": "Buy again",
+		"intro": "Check current availability and today’s prices. Only available products will be added to the cart.",
+		"todayPrice": "Today’s price",
+		"previousPrice": "Previously: {price}",
+		"priceChanged": "Price has changed",
+		"unavailable": "Unavailable — will not be added",
+		"alreadyInCart": "You already have {count} in the cart — quantities will be added up",
+		"cartKept": "Products already in your cart will stay there.",
+		"total": "Total at today’s prices",
+		"confirm": "Add to cart",
+		"confirmAvailable": "Add available items to cart",
+		"processing": "Adding…",
+		"nothingAvailable": "None of the products from this order is currently available.",
+		"someUnavailable": "Some products are unavailable and will be skipped.",
+		"success": "Added to cart. Items: {count}",
+		"loadError": "Failed to check the order",
+		"error": "Failed to add the products to the cart"
 	}
 }

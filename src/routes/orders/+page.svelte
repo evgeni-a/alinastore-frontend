@@ -2,13 +2,18 @@
 	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
 	import { Card, Alert, Badge, Button } from 'flowbite-svelte';
+	import ReorderDialog from '$lib/components/ReorderDialog.svelte';
 	import { authenticatedFetch, type ApiError } from '$lib/utils/api';
-	import { formatPrice, formatDate } from '$lib/utils/format';
-	import type { Order, OrderStatus } from '$lib/types';
+	import { catalogProducts, loadCatalog } from '$lib/stores/catalog';
+	import { fmt } from '$lib/utils/format';
+	import { localizeProduct } from '$lib/utils/product';
+	import type { Order, OrderItem, OrderStatus, Product, ReorderResult } from '$lib/types';
 
 	let orders = $state<Order[]>([]);
 	let loading = $state(true);
 	let error = $state<string | null>(null);
+	let reorderOf = $state<Order | null>(null);
+	let reorderResult = $state<ReorderResult | null>(null);
 
 	const STATUS_COLORS: Record<OrderStatus, 'gray' | 'blue' | 'yellow' | 'green' | 'red'> = {
 		DRAFT: 'gray',
@@ -20,6 +25,9 @@
 	};
 
 	onMount(async () => {
+		// Current catalog is only used to show today's localized names and product links;
+		// prices and composition always come from the saved order itself
+		loadCatalog().catch(() => {});
 		try {
 			const response = await authenticatedFetch<Order[]>('/client/orders');
 			orders = (Array.isArray(response) ? response : [])
@@ -32,16 +40,39 @@
 			loading = false;
 		}
 	});
+
+	let productBySku = $derived.by(() => {
+		const map = new Map<string, Product>();
+		for (const product of $catalogProducts ?? []) {
+			for (const sku of product.skus) map.set(sku.skuId, product);
+		}
+		return map;
+	});
+
+	// Localized name when the product is still in the catalog, otherwise the name saved in the order
+	function itemName(item: OrderItem): string {
+		const product = productBySku.get(item.skuId);
+		return product ? localizeProduct(product, $fmt.locale).name : item.productName;
+	}
 </script>
 
-<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-	<h1 class="text-3xl font-bold text-gray-900 mb-8">{$_('orders.title')}</h1>
+<div class="mx-auto max-w-4xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
+	<h1 class="mb-4 text-2xl font-bold text-gray-900 sm:mb-8 sm:text-3xl">{$_('orders.title')}</h1>
 
 	{#if error}
 		<Alert color="red" class="mb-4">
 			{error}
 		</Alert>
 	{/if}
+
+	<div role="status">
+		{#if reorderResult}
+			<Alert color="green" class="mb-4">
+				{$_('reorder.success', { values: { count: reorderResult.addedLines } })}
+				<a href="/cart" class="ml-1 font-semibold underline">{$_('product.goToCart')}</a>
+			</Alert>
+		{/if}
+	</div>
 
 	{#if loading}
 		<div class="text-center py-12">
@@ -55,43 +86,104 @@
 			</div>
 		</Card>
 	{:else}
-		<div class="space-y-4">
+		<ul class="space-y-4">
 			{#each orders as order (order.id)}
-				<Card class="max-w-none">
-					<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-						<div>
-							<p class="font-semibold text-gray-900">
-								{$_('orders.order')}
-								<span class="text-gray-500 font-normal text-sm">#{order.id.slice(0, 8)}</span>
+				<li>
+					<article
+						data-testid="order-card"
+						class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-200/80 sm:p-6"
+					>
+						<header class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+							<div>
+								<h2 class="text-lg font-semibold text-gray-900">
+									{#if order.submittedAt}
+										{$fmt.day(order.submittedAt)}
+									{:else}
+										{$_('orders.order')}
+									{/if}
+								</h2>
+								<div class="mt-1">
+									<Badge color={STATUS_COLORS[order.status] ?? 'gray'}>
+										{$_(`orders.statuses.${order.status}`)}
+									</Badge>
+								</div>
+							</div>
+							<p class="text-xl font-bold text-gray-900" data-testid="order-total">
+								{$fmt.money(order.total, order.currency)}
 							</p>
-							{#if order.submittedAt}
-								<p class="text-sm text-gray-500">{formatDate(order.submittedAt)}</p>
-							{/if}
-						</div>
-						<div class="flex items-center gap-4">
-							<Badge color={STATUS_COLORS[order.status] ?? 'gray'}>
-								{$_(`orders.statuses.${order.status}`)}
-							</Badge>
-							<span class="font-bold text-gray-900">{formatPrice(order.total)}</span>
-						</div>
-					</div>
-					<div class="border-t pt-3">
-						<p class="text-sm font-medium text-gray-700 mb-2">{$_('orders.items')}:</p>
-						<ul class="space-y-1">
+						</header>
+
+						<ul class="mt-4 space-y-2">
 							{#each order.items as item (item.id)}
-								<li class="flex justify-between text-sm text-gray-600">
-									<span>
-										{item.productName}{#if item.variant}
-											· {item.variant}{/if}
-										× {item.quantity}
+								{@const product = productBySku.get(item.skuId)}
+								{@const size = $fmt.packSize(item)}
+								<li class="flex items-baseline justify-between gap-3 text-sm">
+									<span class="min-w-0 text-gray-800">
+										{#if product}
+											<a href="/product/{product.id}" class="font-medium hover:text-pink-700 hover:underline">
+												{itemName(item)}
+											</a>
+										{:else}
+											<span class="font-medium">{itemName(item)}</span>
+										{/if}
+										<span class="text-gray-500">
+											{#if size}· {size}{/if} ×&nbsp;{item.quantity}
+										</span>
 									</span>
-									<span>{formatPrice(item.total)}</span>
+									<span class="shrink-0 font-medium text-gray-900">
+										{$fmt.money(item.total, order.currency)}
+									</span>
 								</li>
 							{/each}
 						</ul>
-					</div>
-				</Card>
+
+						<div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+							<details class="min-w-0 text-sm text-gray-600">
+								<summary class="inline-flex min-h-11 cursor-pointer items-center font-medium">
+									{$_('orders.details')}
+								</summary>
+								<dl class="mt-1 space-y-1 pb-1">
+									<div>
+										<dt class="inline text-gray-500">{$_('orders.orderNumber')}:</dt>
+										<dd class="inline break-all font-mono text-xs text-gray-700">{order.id}</dd>
+									</div>
+									{#if order.submittedAt}
+										<div>
+											<dt class="inline text-gray-500">{$_('orders.date')}:</dt>
+											<dd class="inline text-gray-700">{$fmt.dateTime(order.submittedAt)}</dd>
+										</div>
+									{/if}
+									{#each order.items as item (item.id)}
+										<div>
+											<dt class="inline text-gray-500">{item.productName} — {$_('orders.unitPrice')}:</dt>
+											<dd class="inline text-gray-700">{$fmt.money(item.price, order.currency)}</dd>
+										</div>
+									{/each}
+								</dl>
+							</details>
+							<Button
+								color="primary"
+								outline
+								class="h-11 w-full sm:w-auto"
+								onclick={() => {
+									reorderResult = null;
+									reorderOf = order;
+								}}
+							>
+								{$_('orders.buyAgain')}
+							</Button>
+						</div>
+					</article>
+				</li>
 			{/each}
-		</div>
+		</ul>
 	{/if}
 </div>
+
+{#if reorderOf}
+	<ReorderDialog
+		order={reorderOf}
+		onclose={() => (reorderOf = null)}
+		onadded={(result) => (reorderResult = result)}
+	/>
+{/if}

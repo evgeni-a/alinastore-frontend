@@ -1,22 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
-	import {
-		Card,
-		Button,
-		Alert,
-		Table,
-		TableHead,
-		TableHeadCell,
-		TableBody,
-		TableBodyRow,
-		TableBodyCell
-	} from 'flowbite-svelte';
+	import { Card, Button, Alert } from 'flowbite-svelte';
 	import QuantityInput from '$lib/components/QuantityInput.svelte';
 	import { authenticatedFetch, type ApiError } from '$lib/utils/api';
 	import { setCartFromOrder } from '$lib/stores/cart';
-	import { formatPrice } from '$lib/utils/format';
-	import type { Order, OrderConfirmation } from '$lib/types';
+	import { catalogProducts, loadCatalog } from '$lib/stores/catalog';
+	import { fmt } from '$lib/utils/format';
+	import { localizeProduct } from '$lib/utils/product';
+	import type { Order, OrderConfirmation, Product } from '$lib/types';
 
 	let cart = $state<Order | null>(null);
 	let loading = $state(true);
@@ -25,7 +17,17 @@
 	let confirmedOrderId = $state<string | null>(null);
 
 	onMount(async () => {
+		// Catalog is only used for localized names and links to product pages
+		loadCatalog().catch(() => {});
 		await loadCart();
+	});
+
+	let productBySku = $derived.by(() => {
+		const map = new Map<string, Product>();
+		for (const product of $catalogProducts ?? []) {
+			for (const sku of product.skus) map.set(sku.skuId, product);
+		}
+		return map;
 	});
 
 	function applyCart(order: Order) {
@@ -101,8 +103,8 @@
 	}
 </script>
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-	<h1 class="text-3xl font-bold text-gray-900 mb-8">{$_('cart.title')}</h1>
+<div class="mx-auto max-w-4xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
+	<h1 class="mb-4 text-2xl font-bold text-gray-900 sm:mb-8 sm:text-3xl">{$_('cart.title')}</h1>
 
 	{#if error}
 		<Alert color="red" class="mb-4">
@@ -129,58 +131,69 @@
 			</div>
 		</Card>
 	{:else}
-		<Card class="max-w-none">
-			<h5 class="text-xl font-bold mb-4">{$_('cart.yourCart')}</h5>
+		<Card class="max-w-none p-4 sm:p-6">
+			<h5 class="text-xl font-bold mb-2">{$_('cart.yourCart')}</h5>
 
-			<Table hoverable={true}>
-				<TableHead>
-					<TableHeadCell>{$_('cart.item')}</TableHeadCell>
-					<TableHeadCell>{$_('cart.unitPrice')}</TableHeadCell>
-					<TableHeadCell>{$_('cart.quantity')}</TableHeadCell>
-					<TableHeadCell>{$_('cart.subtotal')}</TableHeadCell>
-					<TableHeadCell>
-						<span class="sr-only">Actions</span>
-					</TableHeadCell>
-				</TableHead>
-				<TableBody>
-					{#each cart.items as item (item.skuId)}
-						<TableBodyRow>
-							<TableBodyCell class="font-medium">
-								{item.productName}{#if item.variant}
-									<span class="text-gray-500 font-normal"> · {item.variant}</span>
+			<ul class="divide-y divide-gray-100">
+				{#each cart.items as item (item.skuId)}
+					{@const product = productBySku.get(item.skuId)}
+					{@const name = product ? localizeProduct(product, $fmt.locale).name : item.productName}
+					{@const size = $fmt.packSize(item)}
+					{@const per100 = $fmt.per100Ml(item.price, item, cart.currency)}
+					<li class="py-4" data-testid="cart-item">
+						<div class="flex items-start justify-between gap-3">
+							<div class="min-w-0">
+								{#if product}
+									<a href="/product/{product.id}" class="font-medium text-gray-900 hover:text-pink-700">
+										{name}
+									</a>
+								{:else}
+									<p class="font-medium text-gray-900">{name}</p>
 								{/if}
-							</TableBodyCell>
-							<TableBodyCell>
-								{formatPrice(item.price)}
-							</TableBodyCell>
-							<TableBodyCell>
-								<QuantityInput
-									value={item.quantity}
-									onchange={(v) => updateQuantity(item.skuId, v)}
-								/>
-							</TableBodyCell>
-							<TableBodyCell>
-								{formatPrice(item.total)}
-							</TableBodyCell>
-							<TableBodyCell>
-								<Button color="red" size="xs" onclick={() => removeItem(item.skuId)}>
-									{$_('common.delete')}
-								</Button>
-							</TableBodyCell>
-						</TableBodyRow>
-					{/each}
-				</TableBody>
-			</Table>
+								{#if size}
+									<p class="text-sm text-gray-600">{size}</p>
+								{/if}
+								<!-- Unit prices describe one pack and do not depend on the quantity -->
+								<p class="mt-1 text-sm text-gray-600">
+									{$_('cart.unitPrice')}:
+									<span class="font-medium text-gray-900">{$fmt.money(item.price, cart.currency)}</span>
+								</p>
+								{#if per100}
+									<p class="text-sm text-gray-500" data-testid="price-per-100">{per100}</p>
+								{/if}
+							</div>
+							<p class="shrink-0 text-lg font-bold text-gray-900" data-testid="cart-item-total">
+								{$fmt.money(item.total, cart.currency)}
+							</p>
+						</div>
+						<div class="mt-3 flex items-center justify-between gap-3">
+							<QuantityInput
+								value={item.quantity}
+								label={$_('cart.quantity')}
+								onchange={(v) => updateQuantity(item.skuId, v)}
+							/>
+							<Button
+								color="light"
+								class="h-11"
+								aria-label={$_('cart.remove', { values: { name } })}
+								onclick={() => removeItem(item.skuId)}
+							>
+								{$_('common.delete')}
+							</Button>
+						</div>
+					</li>
+				{/each}
+			</ul>
 
-			<div class="mt-6 border-t pt-6">
+			<div class="border-t border-gray-200 pt-6">
 				<div class="flex justify-between items-center mb-6">
 					<span class="text-xl font-bold text-gray-900">{$_('cart.total')}:</span>
 					<span class="text-2xl font-bold text-gray-900">
-						{formatPrice(cart.total)}
+						{$fmt.money(cart.total, cart.currency)}
 					</span>
 				</div>
 
-				<div class="flex justify-between items-center">
+				<div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
 					<Button href="/catalog" color="light">{$_('cart.backToCatalog')}</Button>
 					<Button color="primary" size="lg" onclick={submitOrder} disabled={submitting}>
 						{submitting ? $_('common.loading') : $_('cart.submitOrder')}

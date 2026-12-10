@@ -13,13 +13,22 @@
 		"delete": "Usuń",
 		"update": "Aktualizuj",
 		"increaseQuantity": "Zwiększ ilość",
-		"decreaseQuantity": "Zmniejsz ilość"
+		"decreaseQuantity": "Zmniejsz ilość",
+		"close": "Zamknij",
+		"back": "Wróć",
+		"retry": "Spróbuj ponownie",
+		"quantityShort": "{count} szt."
 	},
 	"nav": {
 		"catalog": "Katalog",
 		"cart": "Koszyk",
 		"orders": "Moje zamówienia",
-		"profile": "Profil"
+		"profile": "Profil",
+		"menu": "Menu",
+		"mainNavigation": "Nawigacja główna",
+		"account": "Konto",
+		"cartWithCount": "Koszyk, pozycje: {count}",
+		"language": "Język: {name}"
 	},
 	"footer": {
 		"privacy": "Polityka prywatności",
@@ -39,7 +48,31 @@
 		"addToCart": "Dodaj do koszyka",
 		"addedToCart": "Dodano do listy zamówienia",
 		"noProducts": "Brak dostępnych produktów",
-		"loadError": "Nie udało się załadować produktów"
+		"loadError": "Nie udało się załadować produktów",
+		"search": "Szukaj produktu",
+		"searchPlaceholder": "Nazwa, marka lub linia",
+		"productType": "Rodzaj produktu",
+		"allTypes": "Wszystkie",
+		"brand": "Marka",
+		"allBrands": "Wszystkie marki",
+		"line": "Linia",
+		"allLines": "Wszystkie linie",
+		"sort": "Sortowanie",
+		"sortDefault": "Domyślne",
+		"sortPriceAsc": "Cena: od najniższej",
+		"sortPriceDesc": "Cena: od najwyższej",
+		"sortNameAsc": "Nazwa: A–Z",
+		"resultsCount": "Liczba produktów: {count}",
+		"noResults": "Brak produktów spełniających wybrane kryteria",
+		"clearFilters": "Wyczyść filtry",
+		"packSize": "Pojemność",
+		"adding": "Dodawanie…",
+		"addNamedToCart": "Dodaj do koszyka: {name}",
+		"pricePer100": "Cena za 100 ml",
+		"noImage": "Brak zdjęcia",
+		"addShort": "Do koszyka",
+		"added": "Dodano",
+		"choosePackSize": "Wybierz pojemność"
 	},
 	"cart": {
 		"title": "Zapytanie o zamówienie",
@@ -57,7 +90,9 @@
 		"orderError": "Nie udało się wysłać zapytania",
 		"updateError": "Nie udało się zaktualizować listy zamówienia",
 		"deleteError": "Nie udało się usunąć produktu",
-		"loadError": "Nie udało się załadować listy zamówienia"
+		"loadError": "Nie udało się załadować listy zamówienia",
+		"remove": "Usuń z listy: {name}",
+		"inCatalog": "Zobacz w katalogu"
 	},
 	"orders": {
 		"title": "Moje zamówienia",
@@ -75,7 +110,13 @@
 			"PROCESSING": "W realizacji",
 			"COMPLETED": "Zrealizowane",
 			"CANCELLED": "Anulowane"
-		}
+		},
+		"buyAgain": "Kup ponownie",
+		"details": "Szczegóły zamówienia",
+		"orderNumber": "Numer zamówienia",
+		"orderFrom": "Zamówienie z {date}",
+		"unitPrice": "Cena jednostkowa",
+		"moreItems": "i jeszcze {count}"
 	},
 	"accessDenied": {
 		"title": "Dostęp zabroniony",
@@ -145,5 +186,54 @@
 		"browserTitle": "Zarządzanie plikami cookies",
 		"browserText": "Możesz w każdej chwili zarządzać plikami cookies i pamięcią przeglądarki lub je usuwać w ustawieniach swojej przeglądarki (np. Chrome, Firefox, Safari: Ustawienia → Prywatność). Zablokowanie technicznych plików cookies może uniemożliwić zalogowanie.",
 		"outro": "Nie używamy cookies reklamowych, analitycznych ani śledzących podmiotów trzecich."
+	},
+	"productTypes": {
+		"cleansing": "Oczyszczanie",
+		"toner": "Toniki",
+		"cream": "Kremy",
+		"serum": "Serum",
+		"mask": "Maski",
+		"peeling": "Peelingi",
+		"spf": "SPF",
+		"eye": "Okolice oczu",
+		"body": "Ciało",
+		"hair": "Włosy",
+		"set": "Zestawy",
+		"accessory": "Akcesoria"
+	},
+	"product": {
+		"backToCatalog": "Wróć do katalogu",
+		"forWhom": "Dla kogo",
+		"howToUse": "Jak stosować",
+		"ingredientsInci": "Skład INCI",
+		"keyIngredients": "Składniki aktywne",
+		"description": "Opis",
+		"packagingName": "Nazwa na opakowaniu",
+		"skuCode": "Kod produktu",
+		"notFound": "Ten produkt jest niedostępny",
+		"notFoundHint": "Mógł zostać wycofany albo nie jest dostępny dla Twojego konta.",
+		"gallery": "Zdjęcia produktu",
+		"showPhoto": "Pokaż zdjęcie {n}",
+		"goToCart": "Przejdź do koszyka",
+		"loadError": "Nie udało się załadować produktu"
+	},
+	"reorder": {
+		"title": "Kup ponownie",
+		"intro": "Sprawdź aktualną dostępność i dzisiejsze ceny. Do koszyka trafią tylko dostępne produkty.",
+		"todayPrice": "Dzisiejsza cena",
+		"previousPrice": "Poprzednio: {price}",
+		"priceChanged": "Cena się zmieniła",
+		"unavailable": "Niedostępny — nie zostanie dodany",
+		"alreadyInCart": "W koszyku masz już {count} szt. — ilości zostaną zsumowane",
+		"cartKept": "Produkty, które masz już w koszyku, pozostaną bez zmian.",
+		"total": "Razem według dzisiejszych cen",
+		"confirm": "Dodaj do koszyka",
+		"confirmAvailable": "Dodaj dostępne do koszyka",
+		"processing": "Dodawanie…",
+		"nothingAvailable": "Żaden produkt z tego zamówienia nie jest obecnie dostępny.",
+		"someUnavailable": "Niektóre produkty są niedostępne i zostaną pominięte.",
+		"success": "Dodano do koszyka. Liczba pozycji: {count}",
+		"loadError": "Nie udało się sprawdzić zamówienia",
+		"error": "Nie udało się dodać produktów do koszyka"
 	}
 }
